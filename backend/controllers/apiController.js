@@ -1,5 +1,7 @@
 const { saveApiDetails } = require('../services/apiService');
 
+const axios = require('axios');
+
 const registerApi = async (req, res) => {
   const { name, url, method, description } = req.body;
 
@@ -8,6 +10,12 @@ const registerApi = async (req, res) => {
   }
 
   try {
+
+    
+    const response = await axios.head(url).catch((err) => {
+      throw new Error("Unable to reach the provided endpoint.");
+    });
+
     await saveApiDetails({ name, url, method, description });
     res.status(201).json({ message: 'API registered successfully.' });
   } catch (err) {
