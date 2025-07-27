@@ -2,13 +2,22 @@ const express = require('express');
 const router = express.Router();
 
 const { registerApi } = require('../controllers/apiController');
-const { proxyRequest } = require('../controllers/proxyController'); // ⬅️ Add this line
+const { proxyRequest } = require('../controllers/proxyController'); 
+const { getAllApis } = require('../controllers/apiController');
+
+//to get all registered APIs
+router.get('/all', getAllApis);
+
 
 // Register a new API
 router.post('/register', registerApi);
 
 // Proxy an API request and log its performance
-router.post('/proxy/:apiId', proxyRequest); // ⬅️ Add this route
+router.post('/proxy/:apiId', proxyRequest); 
+
+router.get('/proxy/:apiId', proxyRequest); 
+
+
 
 module.exports = router;
 
