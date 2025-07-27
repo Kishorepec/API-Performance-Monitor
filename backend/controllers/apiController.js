@@ -1,19 +1,19 @@
-const { saveApiDetails } = require('../services/apiService');
+// backend/controllers/apiController.js
+const { saveApi } = require('../services/dynamoService');
 
-const registerApi = async (req, res) => {
-  const { name, url, method, description } = req.body;
+exports.registerApi = async (req, res) => {
+  const { name, url, method } = req.body;
 
   if (!name || !url || !method) {
-    return res.status(400).json({ error: 'Name, URL, and Method are required.' });
+    return res.status(400).json({ message: 'Name, URL, and Method are required.' });
   }
 
   try {
-    await saveApiDetails({ name, url, method, description });
+    await saveApi({ name, url, method });
     res.status(201).json({ message: 'API registered successfully.' });
   } catch (err) {
-    console.error('❌ Error registering API:', err);
-    res.status(500).json({ error: 'Internal server error.' });
+    console.error('Error registering API:', err);
+    res.status(500).json({ message: 'Failed to register API.' });
   }
 };
 
-module.exports = { registerApi };

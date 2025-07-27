@@ -12,6 +12,8 @@ const PORT = process.env.PORT || 5000;
 
 const apiRoutes = require('./routes/apiRoutes');
 
+
+
 // Middleware
 app.use(cors());
 app.use(express.json());
