@@ -3,6 +3,7 @@ const cron = require('node-cron');
 const axios = require('axios');
 const { getAllApis } = require('../services/dynamoService');
 const { saveLog } = require('../services/logService');
+const { sendAlertEmail } = require('../services/alertService'); // 👈 New import
 
 const monitorApis = () => {
   // Runs every 1 minute
@@ -28,15 +29,24 @@ const monitorApis = () => {
         console.log(`[Monitor] ✅ ${api.name} responded with ${response.status} in ${duration}ms`);
 
       } catch (err) {
+        const statusCode = err.response?.status || 500;
+
         await saveLog({
           apiId: api.id,
-          statusCode: err.response?.status || 500,
+          statusCode,
           responseTime: 0,
           success: false,
           timestamp: new Date().toISOString()
         });
 
         console.error(`[Monitor] ❌ ${api.name} failed: ${err.message}`);
+
+        // 📧 Send email alert
+        await sendAlertEmail({
+          apiName: api.name,
+          statusCode,
+          error: err.message
+        });
       }
     }
   });
