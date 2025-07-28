@@ -1,15 +1,17 @@
-// backend/cron/monitorApis.js
+
 const cron = require('node-cron');
 const axios = require('axios');
 const { getAllApis } = require('../services/dynamoService');
 const { saveLog } = require('../services/logService');
-const { sendAlertEmail } = require('../services/alertService'); // 👈 New import
+const { sendAlertEmail } = require('../services/alertService');
+
+const alertCache = {}; // Stores last alert timestamp per API
+
+const ALERT_COOLDOWN_MINUTES = 10;
 
 const monitorApis = () => {
-  // Runs every 1 minute
   cron.schedule('* * * * *', async () => {
     console.log(`[Monitor] 🔄 Monitoring started at ${new Date().toISOString()}`);
-
     const apis = await getAllApis();
 
     for (const api of apis) {
@@ -28,8 +30,14 @@ const monitorApis = () => {
 
         console.log(`[Monitor] ✅ ${api.name} responded with ${response.status} in ${duration}ms`);
 
+        // 🔁 Reset alert cooldown if recovered
+        if (alertCache[api.id]) {
+          delete alertCache[api.id];
+        }
+
       } catch (err) {
         const statusCode = err.response?.status || 500;
+        const now = Date.now();
 
         await saveLog({
           apiId: api.id,
@@ -41,15 +49,25 @@ const monitorApis = () => {
 
         console.error(`[Monitor] ❌ ${api.name} failed: ${err.message}`);
 
-        // 📧 Send email alert
-        await sendAlertEmail({
-          apiName: api.name,
-          statusCode,
-          error: err.message
-        });
+        const lastAlertTime = alertCache[api.id];
+
+        if (
+          !lastAlertTime ||
+          now - lastAlertTime > ALERT_COOLDOWN_MINUTES * 60 * 1000
+        ) {
+          await sendAlertEmail({
+            apiName: api.name,
+            statusCode,
+            error: err.message
+          });
+          alertCache[api.id] = now;
+        } else {
+          console.log(`[Monitor] ⏳ Skipping alert for ${api.name} (cooldown active)`);
+        }
       }
     }
   });
 };
 
 module.exports = monitorApis;
+
