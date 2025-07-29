@@ -1,17 +1,17 @@
-
 const cron = require('node-cron');
 const axios = require('axios');
 const { getAllApis } = require('../services/dynamoService');
 const { saveLog } = require('../services/logService');
 const { sendAlertEmail } = require('../services/alertService');
+const { checkSlaViolations } = require('../services/slaService'); // ✅ Add SLA check
 
-const alertCache = {}; // Stores last alert timestamp per API
-
+const alertCache = {};
 const ALERT_COOLDOWN_MINUTES = 10;
 
 const monitorApis = () => {
   cron.schedule('* * * * *', async () => {
     console.log(`[Monitor] 🔄 Monitoring started at ${new Date().toISOString()}`);
+
     const apis = await getAllApis();
 
     for (const api of apis) {
@@ -30,7 +30,6 @@ const monitorApis = () => {
 
         console.log(`[Monitor] ✅ ${api.name} responded with ${response.status} in ${duration}ms`);
 
-        // 🔁 Reset alert cooldown if recovered
         if (alertCache[api.id]) {
           delete alertCache[api.id];
         }
@@ -51,10 +50,7 @@ const monitorApis = () => {
 
         const lastAlertTime = alertCache[api.id];
 
-        if (
-          !lastAlertTime ||
-          now - lastAlertTime > ALERT_COOLDOWN_MINUTES * 60 * 1000
-        ) {
+        if (!lastAlertTime || now - lastAlertTime > ALERT_COOLDOWN_MINUTES * 60 * 1000) {
           await sendAlertEmail({
             apiName: api.name,
             statusCode,
@@ -66,6 +62,10 @@ const monitorApis = () => {
         }
       }
     }
+
+    // ✅ Run SLA check after all APIs are monitored
+    await checkSlaViolations();
+
   });
 };
 

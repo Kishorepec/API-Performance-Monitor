@@ -3,14 +3,14 @@ const { saveApi } = require('../services/dynamoService');
 const { getAllApis } = require('../services/dynamoService');
 
 exports.registerApi = async (req, res) => {
-  const { name, url, method } = req.body;
+  const { name, url, method,expectedUptime } = req.body;
 
-  if (!name || !url || !method) {
+  if (!name || !url || !method ||!expectedUptime) {
     return res.status(400).json({ message: 'Name, URL, and Method are required.' });
   }
 
   try {
-    await saveApi({ name, url, method });
+    await saveApi({ name, url, method,expectedUptime });
     res.status(201).json({ message: 'API registered successfully.' });
   } catch (err) {
     console.error('Error registering API:', err);
