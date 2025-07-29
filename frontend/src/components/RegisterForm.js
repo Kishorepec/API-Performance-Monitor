@@ -1,4 +1,3 @@
-// frontend/components/RegisterForm.js
 import React, { useState } from 'react';
 import axios from 'axios';
 
@@ -7,14 +6,16 @@ const RegisterForm = () => {
     name: '',
     url: '',
     method: 'GET',
+    expectedUptime: 99.0, // default value
   });
 
   const [message, setMessage] = useState('');
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: name === 'expectedUptime' ? parseFloat(value) : value,
     }));
   };
 
@@ -24,7 +25,7 @@ const RegisterForm = () => {
       const res = await axios.post('http://localhost:5000/api/register', formData);
       setMessage(res.data.message || 'API registered successfully!');
     } catch (err) {
-      setMessage('Registration failed: ' + err.response?.data?.message || err.message);
+      setMessage('Registration failed: ' + (err.response?.data?.message || err.message));
     }
   };
 
@@ -54,6 +55,17 @@ const RegisterForm = () => {
           <option value="PUT">PUT</option>
           <option value="DELETE">DELETE</option>
         </select>
+        <input
+          type="number"
+          name="expectedUptime"
+          
+          step="0.01"
+          min="0"
+          max="100"
+          placeholder="Expected Uptime (%)"
+          value={formData.expectedUptime}
+          onChange={handleChange}
+        />
         <button type="submit">Register</button>
       </form>
       {message && <p>{message}</p>}
@@ -62,4 +74,3 @@ const RegisterForm = () => {
 };
 
 export default RegisterForm;
-
