@@ -16,14 +16,9 @@ exports.checkSlaViolations = async () => {
       console.log(`[SLA] ❌ SLA violation for ${api.name}: ${uptime.toFixed(2)}% < ${api.expectedUptime}%`);
 
       await sendAlertEmail({
-        subject: `🚨 SLA Violation: ${api.name}`,
-        body: `
-          API Name: ${api.name}
-          Uptime: ${uptime.toFixed(2)}%
-          Expected: ${api.expectedUptime}%
-          Total Requests: ${total}
-          Time: ${new Date().toLocaleString()}
-        `
+        apiName: api.name,
+        statusCode: 'SLA-VIOLATION',
+        error: `Uptime ${uptime.toFixed(2)}% is below SLA target of ${api.expectedUptime}%`
       });
     } else {
       console.log(`[SLA] ✅ ${api.name} meets SLA (${uptime.toFixed(2)}%)`);
