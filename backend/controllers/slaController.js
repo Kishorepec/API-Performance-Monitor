@@ -13,17 +13,25 @@ exports.getSlaReport = async (req, res) => {
     }
 
     const total = logs.length;
-    const successCount = logs.filter(log => log?.success === true).length;
+    const successCount = logs.filter(log => log?.success === true||log.success?.BOOL === true).length;
     const errorCount = total - successCount;
     const avgResponseTime = (
-      logs.reduce((acc, log) => acc + Number(log?.responseTime || 0), 0) / total
-    ).toFixed(2);
+  logs.reduce((acc, log) => {
+    const raw = log.responseTime?.N ?? log.responseTime ?? 0;
+    return acc + Number(raw);
+  }, 0) / total
+).toFixed(2);
 
-    const statusBreakdown = {};
-    logs.forEach(log => {
-      const code = String(log?.statusCode || 'unknown');
-      statusBreakdown[code] = (statusBreakdown[code] || 0) + 1;
-    });
+
+ const statusBreakdown = {};
+logs.forEach(log => {
+  const rawCode = log.statusCode?.N ?? log.statusCode;
+  const code = rawCode?.toString();
+  if (code) {
+    statusBreakdown[code] = (statusBreakdown[code] || 0) + 1;
+  }
+})
+
 
     const uptime = ((successCount / total) * 100).toFixed(2);
     const downtime = (100 - uptime).toFixed(2);
