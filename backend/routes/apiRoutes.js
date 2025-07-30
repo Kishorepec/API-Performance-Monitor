@@ -5,6 +5,9 @@ const { registerApi } = require('../controllers/apiController');
 const { proxyRequest } = require('../controllers/proxyController'); 
 const { getAllApis } = require('../controllers/apiController');
 const { getLogSummary } = require('../controllers/logController');
+const { getSlaReport } = require('../controllers/slaController');
+
+router.get('/sla-report/:apiId', getSlaReport);
 
 //to get all registered APIs
 router.get('/all', getAllApis);

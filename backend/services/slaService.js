@@ -2,6 +2,7 @@ const { getAllApis } = require('./dynamoService');
 const { queryLogsByApiId } = require('./logService');
 const { sendAlertEmail } = require('./alertService');
 
+
 exports.checkSlaViolations = async () => {
   const apis = await getAllApis();
 
@@ -25,3 +26,4 @@ exports.checkSlaViolations = async () => {
     }
   }
 };
+
