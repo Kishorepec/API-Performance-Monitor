@@ -6,7 +6,7 @@ import ProxyTester from './components/ProxyTester';
 function App() {
   return (
     <div className="App">
-      <h1>API Performance Monitor</h1>
+      <h1>API Performance Monitor  </h1>
       <RegisterForm />
       <hr />
       <ProxyTester />
