@@ -2,7 +2,6 @@ import React from 'react';
 
 const SummaryCard = ({ summary }) => {
   if (!summary) return null;
-
   const uptime = ((summary.successCount / summary.totalRequests) * 100).toFixed(2);
   const downtime = (100 - uptime).toFixed(2);
 
@@ -31,8 +30,8 @@ const styles = {
     padding: '1rem',
     marginTop: '1rem',
     borderRadius: '8px',
-    backgroundColor: '#f9f9f9'
-  }
+    backgroundColor: '#f9f9f9',
+  },
 };
 
 export default SummaryCard;

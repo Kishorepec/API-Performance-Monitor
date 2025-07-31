@@ -2,6 +2,7 @@ import logo from './logo.svg';
 import './App.css';
 import RegisterForm from './components/RegisterForm';
 import ProxyTester from './components/ProxyTester';
+import SlaReport from './components/SlaReport';
 
 function App() {
   return (
@@ -10,6 +11,8 @@ function App() {
       <RegisterForm />
       <hr />
       <ProxyTester />
+      <hr/>
+      <SlaReport />
     </div>
   );
 }
