@@ -1,148 +1,131 @@
-🚀 API Performance Monitor - Backend
+# Backend - API Performance Monitor
 
-This backend service is part of the API Performance Monitor project. It enables continuous monitoring of registered backend APIs, logs key performance metrics, sends real-time alerts on downtime or SLA violations, and provides summarized reports to help teams ensure high availability and performance.
+🚀 **API Performance Monitor - Backend**
 
-🔧 Features
+This backend service is part of the **API Performance Monitor** project. It enables continuous monitoring of registered backend APIs, logs key performance metrics, sends real-time alerts on downtime or SLA violations, and provides summarized reports to help teams ensure high availability and performance.
 
-✅ Register APIs for monitoring
+---
 
-📊 Periodic API health checks using node-cron
+## 🔧 Features
 
-📓 Store performance logs in DynamoDB
+* ✅ Register APIs for monitoring
+* 📊 Periodic API health checks using `node-cron`
+* 📓 Store performance logs in DynamoDB
+* 🔍 SLA tracking with uptime, latency, and error rate analysis
+* 📨 Real-time email alerts for failures & SLA violations (via Nodemailer)
+* 🧲 Manual proxy testing endpoint
+* 📈 Summary and SLA report endpoints
 
-🔍 SLA tracking with uptime, latency, and error rate analysis
+---
 
-📨 Real-time email alerts for failures & SLA violations (via Nodemailer)
+## 💠 Tech Stack
 
-🧲 Manual proxy testing endpoint
+* Node.js + Express.js
+* AWS SDK v3 + DynamoDB
+* Nodemailer
+* node-cron
+* dotenv
 
-📈 Summary and SLA report endpoints
+---
 
-💠 Tech Stack
+## 📁 Folder Structure
 
-Node.js + Express.js
-
-AWS SDK v3 + DynamoDB
-
-Nodemailer for email alerts
-
-node-cron for scheduling
-
-dotenv for environment management
-
-📁 Folder Structure
-
+```
 backend/
-├── config/             # AWS DynamoDB client config
-├── controllers/        # API route controllers
-├── cron/               # Background monitoring job
-├── routes/             # Express route definitions
-├── services/           # Reusable logic (Dynamo, alerts, logging)
-├── .env                # Environment variables (not committed)
-├── server.js           # App entry point
+├── config/         # AWS DynamoDB client config
+├── controllers/    # API route controllers
+├── cron/           # Background monitoring job
+├── routes/         # Express route definitions
+├── services/       # Reusable logic (Dynamo, alerts, logging)
+├── .env            # Environment variables (not committed)
+├── server.js       # App entry point
 └── package.json
+```
 
-⚙️ Setup Instructions
+---
 
-1. Clone the repository
+## ⚙️ Setup Instructions
 
+1. **Clone the repository:**
+
+```bash
 git clone https://github.com/your-username/api-performance-monitor.git
 cd api-performance-monitor/backend
+```
 
-2. Install dependencies
+2. **Install dependencies:**
 
+```bash
 npm install
+```
 
-3. Configure environment variables
+3. **Configure environment variables:**
+   Create a `.env` file in the `backend/` folder:
 
-Create a .env file in the backend/ folder:
-
+```env
 PORT=5000
-
-# AWS DynamoDB
 AWS_REGION=your-region
 API_TABLE=Registered_APIs
 LOG_TABLE=Api_Logs
-
-# Alert email credentials
 ALERT_EMAIL_USER=your.email@gmail.com
 ALERT_EMAIL_PASS=your_app_password
 ALERT_EMAIL_RECEIVER=recipient.email@example.com
+```
 
-✅ Note: For Gmail, you must use an App Password if 2FA is enabled.
+✅ *For Gmail, you must use an App Password if 2FA is enabled.*
 
-🔪 Running the Backend Server
+---
 
+## 🔪 Running the Backend Server
+
+```bash
 npm start
+```
 
-🔁 This also starts automated monitoring via a scheduled cron job.
+*This also starts the automated monitoring cron job.*
 
-📡 API Endpoints
+---
 
-Method
+## 📡 API Endpoints
 
-Endpoint
+| Method | Endpoint                 | Description             |
+| ------ | ------------------------ | ----------------------- |
+| POST   | `/api/register`          | Register a new API      |
+| GET    | `/api/all`               | Get all registered APIs |
+| GET    | `/api/proxy/:apiId`      | Manually test an API    |
+| GET    | `/api/summary/:apiId`    | Get summary metrics     |
+| GET    | `/api/sla-report/:apiId` | Get SLA report by range |
 
-Description
+---
 
-POST
+## 🧠 How It Works
 
-/api/register
+* `monitorApis.js` runs every minute via `node-cron`
+* It sends requests to all registered APIs
+* Logs results to DynamoDB `Api_Logs` table
+* On failure:
 
-Register a new API
+  * Sends alert emails (with cooldown logic)
+* SLA check:
 
-GET
+  * If uptime < target, it triggers a violation alert
 
-/api/all
+---
 
-Get all registered APIs
+## 📨 Email Alerts
 
-GET
+You receive alerts for:
 
-/api/proxy/:apiId
+* ❌ API downtime or failure
+* 📉 SLA violations (e.g., uptime < 99%)
 
-Manually test an API
+✅ *Cooldown mechanism prevents spam.*
 
-GET
+---
 
-/api/summary/:apiId
+## 📊 Sample SLA Report Output
 
-Get summary metrics
-
-GET
-
-/api/sla-report/:apiId?start=&end=
-
-Get SLA report for a date range
-
-🧠 How It Works
-
-monitorApis.js runs every minute using node-cron
-
-It sends requests to all registered APIs
-
-Logs results to DynamoDB (Api_Logs table)
-
-If a request fails:
-
-An alert email is sent (with cooldown logic)
-
-If uptime < SLA target:
-
-A violation email is sent via checkSlaViolations()
-
-📨 Email Alerts
-
-You’ll receive alerts for:
-
-API downtime or failure (based on HTTP status or timeout)
-
-SLA violations (e.g., uptime < 99%)
-
-✅ Cooldown prevents spammy alerts for repeated failures.
-
-📊 Example SLA Report Output
-
+```json
 {
   "apiId": "api_1753616659631",
   "totalRequests": 42,
@@ -156,31 +139,32 @@ SLA violations (e.g., uptime < 99%)
     "500": 2
   }
 }
+```
 
-📈 Upcoming Enhancements
+---
 
-WebSocket or polling-based real-time frontend dashboard
+## 📈 Upcoming Enhancements
 
-Role-based access & user authentication (optional)
+* Real-time dashboard (WebSocket or polling)
+* Role-based access control
+* Slack/Discord alert integration
 
-Slack/Discord alert integration
+---
 
-🤝 Contributing
+## 🤝 Contributing
 
-Pull requests are welcome. For major changes, please open an issue first.
+Pull requests are welcome. For major changes, open an issue first.
 
-📄 License
+---
+
+## 📄 License
 
 MIT License
 
-✨ Acknowledgments
+---
 
-This project uses:
+## ✨ Acknowledgments
 
-AWS SDK v3
-
-Nodemailer
-
-node-cron
-
- 
+* AWS SDK v3
+* Nodemailer
+* node-cron
