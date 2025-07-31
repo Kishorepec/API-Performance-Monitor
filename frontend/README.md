@@ -1,70 +1,131 @@
-# Getting Started with Create React App
+# Frontend - API Performance Monitor Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+🚀 **API Performance Monitor - Frontend**
 
-## Available Scripts
+This is the React-based frontend for the **API Performance Monitor** project. It provides a user-friendly dashboard for registering APIs, viewing real-time summaries, generating SLA reports, and initiating manual proxy tests.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🖥️ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* 📋 Register backend APIs for monitoring
+* 📈 View performance summaries for each API
+* 📊 Generate SLA reports with uptime and latency metrics
+* 🧪 Trigger manual proxy tests for APIs
+* 🔍 Search and filter logs (coming soon)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 💠 Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* React (CRA)
+* Axios for API communication
+* React Router (if used)
+* Tailwind CSS (optional styling)
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📁 Folder Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+frontend/
+├── public/             # Static assets
+├── src/
+│   ├── components/     # UI components (Cards, Tables, Charts)
+│   ├── pages/          # Route-level pages (Dashboard, Register, SLA Report)
+│   ├── services/       # Axios API logic
+│   ├── App.tsx         # App entry point
+│   └── index.tsx       # ReactDOM.render()
+├── package.json        # Dependencies and scripts
+└── .env                # Frontend environment variables
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## ⚙️ Setup Instructions
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Navigate to the frontend folder:**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+cd frontend
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. **Install dependencies:**
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install --legacy-peer-deps
+```
 
-## Learn More
+3. **Configure environment variables:**
+   Create a `.env` file in the root of the `frontend/` folder:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```env
+REACT_APP_API_BASE_URL=http://your-ec2-ip-or-localhost:5000
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4. **Start the development server:**
 
-### Code Splitting
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This runs the frontend on `http://localhost:3000`
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🔗 API Integration
 
-### Making a Progressive Web App
+All requests are routed to the backend base URL defined in the `.env`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Example usage in Axios:
 
-### Advanced Configuration
+```js
+axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/all`);
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🐳 Docker (Optional Production Build)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+To build a production-optimized image:
 
-### `npm run build` fails to minify
+1. **Build Docker Image:**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+docker build -t api-monitor-frontend .
+```
+
+2. **Run Container:**
+
+```bash
+docker run -d -p 3000:80 api-monitor-frontend
+```
+
+---
+
+## 📈 Future Enhancements
+
+* WebSocket integration for real-time updates
+* Graphical charts for response time trends
+* Pagination, sorting, and filtering
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! Open issues for suggestions.
+
+---
+
+## 📄 License
+
+MIT License
+
+---
+
+## ✨ Acknowledgments
+
+* Axios
+* React
+* CRA
+* Tailwind CSS (if enabled)
