@@ -1,4 +1,3 @@
-// frontend/components/SlaReport.js
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -16,7 +15,6 @@ const SlaReport = () => {
         const res = await axios.get('http://localhost:5000/api/all');
         setApis(res.data);
       } catch (err) {
-        console.error('Failed to load APIs:', err.message);
         setError('Could not load APIs');
       }
     };
@@ -34,47 +32,30 @@ const SlaReport = () => {
     }
 
     try {
-      const res = await axios.get(`http://localhost:5000/api/sla-report/${apiId}`, {
-        params: { start, end },
-      });
+      const res = await axios.get(`http://localhost:5000/api/sla-report/${apiId}`, { params: { start, end } });
       setReport(res.data);
     } catch (err) {
-      console.error('[SLA Report Error]', err.message);
       setError(err.response?.data?.message || 'Error generating SLA report');
     }
   };
 
   return (
-    <div style={{ marginTop: '2rem' }}>
+    <div style={{ marginTop: '2rem', padding: '1rem' }}>
       <h2>📋 SLA Report</h2>
-      <form onSubmit={handleSubmit}>
-        <select value={apiId} onChange={(e) => setApiId(e.target.value)} required>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', maxWidth: '400px', gap: '0.75rem' }}>
+        <select value={apiId} onChange={(e) => setApiId(e.target.value)} required style={styles.input}>
           <option value="">Select API</option>
           {apis.map((api) => (
-            <option key={api.id} value={api.id}>
-              {api.name} ({api.method})
-            </option>
+            <option key={api.id} value={api.id}>{api.name} ({api.method})</option>
           ))}
         </select>
-        <input
-          type="datetime-local"
-          value={start}
-          onChange={(e) => setStart(e.target.value)}
-          required
-        />
-        <input
-          type="datetime-local"
-          value={end}
-          onChange={(e) => setEnd(e.target.value)}
-          required
-        />
-        <button type="submit">Get SLA Report</button>
+        <input type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} required style={styles.input} />
+        <input type="datetime-local" value={end} onChange={(e) => setEnd(e.target.value)} required style={styles.input} />
+        <button type="submit" style={styles.button}>Get SLA Report</button>
       </form>
-
       {error && <p style={{ color: 'red' }}>{error}</p>}
-
       {report && (
-        <div style={{ marginTop: '1rem', padding: '1rem', background: '#f4f4f4', borderRadius: '8px' }}>
+        <div style={styles.reportBox}>
           <h3>📊 Report for {report.apiId}</h3>
           <p><strong>Start:</strong> {report.start}</p>
           <p><strong>End:</strong> {report.end}</p>
@@ -94,6 +75,12 @@ const SlaReport = () => {
       )}
     </div>
   );
+};
+
+const styles = {
+  input: { padding: '10px', fontSize: '1rem', borderRadius: '5px', border: '1px solid #ccc' },
+  button: { padding: '10px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '5px' },
+  reportBox: { marginTop: '1rem', padding: '1rem', background: '#f4f4f4', borderRadius: '8px' },
 };
 
 export default SlaReport;
