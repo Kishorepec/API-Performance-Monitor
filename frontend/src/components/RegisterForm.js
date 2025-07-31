@@ -6,9 +6,8 @@ const RegisterForm = () => {
     name: '',
     url: '',
     method: 'GET',
-    expectedUptime: 99.0, // default value
+    expectedUptime: 99.0,
   });
-
   const [message, setMessage] = useState('');
 
   const handleChange = (e) => {
@@ -30,47 +29,31 @@ const RegisterForm = () => {
   };
 
   return (
-    <div>
-      <h2>Register API</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="API Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="url"
-          name="url"
-          placeholder="API URL"
-          value={formData.url}
-          onChange={handleChange}
-          required
-        />
-        <select name="method" value={formData.method} onChange={handleChange}>
+    <div style={styles.container}>
+      <h2>📝 Register New API</h2>
+      <form onSubmit={handleSubmit} style={styles.form}>
+        <input name="name" placeholder="API Name" value={formData.name} onChange={handleChange} required style={styles.input} />
+        <input type="url" name="url" placeholder="API URL" value={formData.url} onChange={handleChange} required style={styles.input} />
+        <select name="method" value={formData.method} onChange={handleChange} style={styles.input}>
           <option value="GET">GET</option>
           <option value="POST">POST</option>
           <option value="PUT">PUT</option>
           <option value="DELETE">DELETE</option>
         </select>
-        <input
-          type="number"
-          name="expectedUptime"
-          
-          step="0.01"
-          min="0"
-          max="100"
-          placeholder="Expected Uptime (%)"
-          value={formData.expectedUptime}
-          onChange={handleChange}
-        />
-        <button type="submit">Register</button>
+        <input type="number" name="expectedUptime" step="0.01" min="0" max="100" placeholder="Expected Uptime (%)" value={formData.expectedUptime} onChange={handleChange} style={styles.input} />
+        <button type="submit" style={styles.button}>Register</button>
       </form>
       {message && <p>{message}</p>}
     </div>
   );
 };
 
+const styles = {
+  container: { marginTop: '2rem', padding: '1rem' },
+  form: { display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '400px' },
+  input: { padding: '10px', fontSize: '1rem', borderRadius: '5px', border: '1px solid #ccc' },
+  button: { padding: '10px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '5px' },
+};
+
 export default RegisterForm;
+
