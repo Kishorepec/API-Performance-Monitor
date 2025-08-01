@@ -7,9 +7,7 @@
 
 .form-header {
   text-align: center;
-  color: #1366db;
-  
-
+  color: #000000;
   margin-bottom: 32px;
 }
 
@@ -438,10 +436,12 @@
 @media (max-width: 480px) {
   .form-header h2 {
     font-size: 1.5rem;
+     color: #000 !important;
   }
 
   .form-section h3 {
     font-size: 1.125rem;
+     color: #000 !important;
   }
 
   .submit-btn {
@@ -457,7 +457,7 @@
   }
 
   .form-header h2 {
-    color: #f9fafb;
+    color: #000 !important;
   }
 
   .form-card {

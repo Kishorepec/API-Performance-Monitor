@@ -504,11 +504,11 @@
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
   .sla-report-container {
-    color: #f9fafb;
+    color: #000 !important;
   }
 
   .sla-header h2 {
-    color: #f9fafb;
+    color: #000 !important;
   }
 
   .report-form-card {

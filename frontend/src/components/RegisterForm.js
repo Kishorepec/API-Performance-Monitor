@@ -183,7 +183,7 @@ const RegisterForm = () => {
 
   return (
     <div className="register-form-container">
-      <div className="form-header">
+     <div className="form-header" style={{ color: '#1a1a1a' }}>
         <h2>📝 Register New API Endpoint</h2>
         <p>Add a new API endpoint to monitor its performance and availability</p>
       </div>
