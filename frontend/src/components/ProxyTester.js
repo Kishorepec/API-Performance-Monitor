@@ -481,4 +481,3 @@ const ProxyTester = () => {
   );
 };
 
-export default ProxyTester;
