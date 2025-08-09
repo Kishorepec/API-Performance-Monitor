@@ -480,4 +480,4 @@ const ProxyTester = () => {
     </div>
   );
 };
-
+export default ProxyTester;
